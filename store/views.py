@@ -1,5 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Product, Category
+from .models import Order
+
 
 # Home page
 def home(request):
@@ -51,7 +53,9 @@ def add_to_cart(request, id):
         }
 
     request.session['cart'] = cart
-    return redirect('cart')
+    return redirect('home')
+    # return redirect("request.META.get('HTTP_REFERER', '/'")
+
 
 # Remove item
 def remove_from_cart(request, id):
@@ -79,3 +83,30 @@ def decrease_qty(request, id):
             del cart[str(id)]
     request.session['cart'] = cart
     return redirect('cart')
+
+
+#Check Out View
+def checkout(request):
+    cart = request.session.get('cart', {})
+    total = sum(item['price'] * item['qty'] for item in cart.values())
+
+    if request.method == "POST":
+        name = request.POST.get('name')
+        phone = request.POST.get('phone')
+        address = request.POST.get('address')
+
+        Order.objects.create(
+            name=name,
+            phone=phone,
+            address=address,
+            total_amount=total
+        )
+
+        request.session['cart'] = {}  # clear cart
+        return redirect('order_success')
+
+    return render(request, 'store/checkout.html', {'total': total})
+
+#success View
+def order_success(request):
+    return render(request, 'store/order_success.html')

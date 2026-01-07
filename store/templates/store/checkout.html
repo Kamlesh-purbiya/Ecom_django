@@ -1,0 +1,27 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg p-4 rounded-4">
+        <h3 class="mb-3 text-center fw-bold">Checkout</h3>
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <input type="text" name="name" class="form-control mb-3" placeholder="Full Name" required>
+          <input type="text" name="phone" class="form-control mb-3" placeholder="Phone Number" required>
+          <textarea name="address" class="form-control mb-3" placeholder="Delivery Address" required></textarea>
+
+          <h5 class="mb-3">Total: ₹{{ total }}</h5>
+
+          <button class="btn btn-success w-100">Place Order (COD)</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

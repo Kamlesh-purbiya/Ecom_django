@@ -10,6 +10,9 @@ urlpatterns = [
     path('remove-from-cart/<int:id>/', remove_from_cart, name='remove_from_cart'),
     path('increase/<int:id>/', increase_qty, name='increase_qty'),
     path('decrease/<int:id>/', decrease_qty, name='decrease_qty'),
+    path('checkout/', checkout, name='checkout'),
+    path('order-success/', order_success, name='order_success'),
+
 
 
 
