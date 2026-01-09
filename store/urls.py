@@ -12,8 +12,8 @@ urlpatterns = [
     path('decrease/<int:id>/', decrease_qty, name='decrease_qty'),
     path('checkout/', checkout, name='checkout'),
     path('order-success/', order_success, name='order_success'),
-
-
-
+    path('login/', login_view, name='login'),
+    path('register/', register_view, name='register'),
+    path('logout/', logout_view, name='logout'),
 
 ]

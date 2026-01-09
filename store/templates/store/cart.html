@@ -62,8 +62,13 @@
                         <span>Total</span>
                         <strong>₹{{ total }}</strong>
                     </p>
-                    <a href="{% url 'checkout' %}" class="btn btn-success w-100 mt-3">
-                        Proceed to Checkout →
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'checkout' %}" class="btn btn-success">
+                        Proceed to Checkout
+                    </a>
+                    {% else %}
+                    <a href="{% url 'login' %}?next={% url 'checkout' %}" class="btn btn-warning">
+                        Login to Checkout
                     </a>
                 </div>
             </div>

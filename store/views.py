@@ -1,6 +1,11 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Product, Category
 from .models import Order
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import User
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+
 
 
 # Home page
@@ -86,27 +91,72 @@ def decrease_qty(request, id):
 
 
 #Check Out View
+@login_required(login_url='login')
 def checkout(request):
     cart = request.session.get('cart', {})
     total = sum(item['price'] * item['qty'] for item in cart.values())
 
     if request.method == "POST":
-        name = request.POST.get('name')
-        phone = request.POST.get('phone')
-        address = request.POST.get('address')
-
-        Order.objects.create(
-            name=name,
-            phone=phone,
-            address=address,
-            total_amount=total
-        )
-
-        request.session['cart'] = {}  # clear cart
+        # yaha baad me Order model save karenge
+        request.session['cart'] = {}  # cart clear
         return redirect('order_success')
 
-    return render(request, 'store/checkout.html', {'total': total})
+    return render(request, 'store/checkout.html', {
+        'cart': cart,
+        'total': total
+    })
 
-#success View
 def order_success(request):
+    # cart clear after order
+    request.session['cart'] = {}
     return render(request, 'store/order_success.html')
+
+#Login
+def login_view(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            login(request, user)
+            return redirect('home')
+        else:
+            messages.error(request, "Invalid username or password")
+
+    return render(request, "store/login.html")
+
+
+#Register
+def register_view(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+        password2 = request.POST.get("password2")
+
+        if password != password2:
+            messages.error(request, "Passwords do not match")
+            return redirect('register')
+
+        if User.objects.filter(username=username).exists():
+            messages.error(request, "Username already exists")
+            return redirect('register')
+
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+        login(request, user)
+        return redirect('home')
+
+    return render(request, "store/register.html")
+
+
+#Logout
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')

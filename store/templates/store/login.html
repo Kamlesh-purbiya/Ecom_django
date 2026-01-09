@@ -1,0 +1,57 @@
+{% extends "store/base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+.auth-box{
+    max-width:400px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+.auth-box h3{
+    font-weight:900;
+}
+
+.form-control{
+    border-radius:10px;
+    padding:12px;
+}
+
+.btn-auth{
+    width:100%;
+    background:#ff4b5c;
+    color:#fff;
+    padding:12px;
+    border-radius:12px;
+    font-weight:800;
+    border:none;
+}
+
+.btn-auth:hover{
+    background:#e63a4b;
+}
+</style>
+
+<div class="container py-5">
+    <div class="auth-box">
+        <h3 class="mb-4 text-center">🔐 Login</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" class="form-control mb-3" placeholder="Username" required>
+            <input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
+
+            <button class="btn-auth">Login</button>
+        </form>
+
+        <p class="mt-3 text-center">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
